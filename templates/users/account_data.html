@@ -1,0 +1,6 @@
+<section>
+<p class="muted">Settings that the user's programs store at the server.</p>
+{% if data.global.is_empty() && data.rooms.is_empty() %}<p>There is no account data.</p>
+{% endif %}{% if !data.global.is_empty() %}<h2>For all rooms ({{ data.global.len() }})</h2>
+{% let settings = data.global %}{% include "settings.html" %}{% endif %}{% for (room, settings) in data.rooms %}<h2 class="id"><a href="{{ link::room(room) }}">{{ room|visible }}</a> ({{ settings.len() }})</h2>
+{% include "settings.html" %}{% endfor %}</section>

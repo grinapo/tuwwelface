@@ -1,0 +1,11 @@
+{% include "names_problem.html" %}{% let (headers, pager) = (list.headers, &list.pager) %}{% include "pager.html" %}
+{% if !list.shown.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for room in list.shown %}<tr>
+<td>{% if let Some(name) = room.name %}<bdi>{{ name|visible }}</bdi>{% endif %}</td>
+<td><a class="id" href="{{ link::room(room.id) }}">{{ room.id|visible }}</a></td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

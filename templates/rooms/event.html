@@ -1,0 +1,14 @@
+<section>
+<h2 class="id">{{ id|visible }}</h2>
+{% if let Some(other) = self.other_room() %}<p>This event belongs to another room: <a class="id" href="{{ link::room(other) }}">{{ other|visible }}</a></p>
+{% else %}{% let event = stored.event %}<dl>
+<dt>Type</dt><dd class="id">{{ event.kind|visible }}</dd>
+<dt>Sender</dt><dd>{% let person = event.sender %}{% include "person.html" %}</dd>
+<dt>Time</dt><dd>{{ format::moment(event.origin_server_ts, "not known") }}</dd>
+{% if let Some(person) = event.state_key %}<dt>State key</dt><dd>{% if person.is_empty() %}empty{% else %}{% include "person.html" %}{% endif %}</dd>
+{% endif %}<dt>Redacted</dt><dd>{% if event.is_redacted() %}yes{% else %}no{% endif %}</dd>
+</dl>
+{% if shows_content %}<p>The content is shown, and this was logged. <a href="{{ other_view }}">Hide content</a></p>
+{% let value = stored.source %}{% include "rooms/json.html" %}
+{% else %}<p>The content is hidden, as it may be private. Showing it is logged. <a href="{{ other_view }}">Show content</a></p>
+{% endif %}{% endif %}</section>

@@ -1,0 +1,26 @@
+<section class="login">
+<h1>Log in</h1>
+<p>Only administrators of the homeserver can log in.</p>
+{% if password %}<form method="post" action="/login">
+<h2>With password</h2>
+<input type="hidden" name="method" value="password">
+<input type="hidden" name="return_to" value="{{ return_to }}">
+<label>User name or ID <input name="user" value="{{ user }}" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="255" required></label>
+<label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+<button class="tool">Log in</button>
+</form>
+{% endif %}<form method="post" action="/login">
+<h2>With access token</h2>
+<p class="muted">The token stays valid after logging out here.</p>
+<input type="hidden" name="method" value="token">
+<input type="hidden" name="return_to" value="{{ return_to }}">
+<label>Access token <input name="token" type="password" autocomplete="off" required></label>
+<button class="tool">Log in</button>
+</form>
+{% if !sso.is_empty() %}<section class="single">
+<h2>Single sign-on</h2>
+<ul>
+{% for (address, label) in sso %}<li><a class="tool" href="{{ address }}">{{ label|visible }}</a></li>
+{% endfor %}</ul>
+</section>
+{% endif %}</section>

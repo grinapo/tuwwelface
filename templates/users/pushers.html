@@ -1,0 +1,15 @@
+<section>
+{% if pushers.is_empty() %}<p>The user has no pushers.</p>
+{% else %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for pusher in pushers %}<tr>
+<td><bdi>{{ pusher.app_display_name|visible }}</bdi> <span class="id">{{ pusher.app_id|visible }}</span></td>
+<td><bdi>{{ pusher.device_display_name|visible }}</bdi>{% if let Some(id) = pusher.device_id %} <span class="id">{{ id|visible }}</span>{% endif %}</td>
+<td>{{ pusher.kind|visible }}</td>
+<td>{% if let Some(lang) = pusher.lang %}{{ lang|visible }}{% endif %}</td>
+<td class="id">{{ pusher.pushkey|visible }}</td>
+<td>{% if let Some(data) = pusher.data %}<pre>{{ format::json(data) }}</pre>{% endif %}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% endif %}</section>

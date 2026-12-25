@@ -1,0 +1,5 @@
+#!/bin/sh
+exec 2>&1
+# No colour codes in the log.
+export NO_COLOR=1
+exec chpst -u tuwwelface:tuwwelface /usr/bin/tuwwelface --config /etc/tuwwelface/tuwwelface.toml

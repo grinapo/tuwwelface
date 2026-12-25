@@ -1,0 +1,5 @@
+{% for (kind, content) in settings %}<details>
+<summary class="id">{{ kind|visible }}</summary>
+<pre>{{ format::json(content) }}</pre>
+</details>
+{% endfor %}

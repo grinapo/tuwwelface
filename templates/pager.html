@@ -1,0 +1,7 @@
+<nav class="pager" aria-label="Pages">
+<span>{{ pager.position }}</span>
+{% if let Some(address) = pager.first %}<a href="{{ address }}">First</a>
+{% endif %}{% if let Some(address) = pager.previous %}<a href="{{ address }}" rel="prev">Previous</a>
+{% endif %}{% if let Some(address) = pager.next %}<a href="{{ address }}" rel="next">Next</a>
+{% endif %}{% if let Some(address) = pager.last %}<a href="{{ address }}">Last</a>
+{% endif %}</nav>

@@ -1,0 +1,8 @@
+<div class="status"{% if let Some(poll) = status.poll %} hx-get="/status" hx-trigger="{{ poll }}" hx-swap="outerHTML"{% endif %}>
+{% if status.ended %}<span class="failure">Session ended.</span> <a href="/login">Log in</a>
+{% else %}{% if let Some(server) = status.server %}<span>{{ server|visible }}</span>
+{% endif %}{% if let Some(checked) = status.checked %}<span>checked {{ checked }}</span>
+{% endif %}{% if let Some(problem) = status.problem %}<span class="failure">{{ problem|visible }}</span>
+{% endif %}{% for line in status.running %}<span class="running">{{ line|visible }}</span>
+{% endfor %}{% if status.checked.is_some() && status.running.is_empty() && status.problem.is_none() %}<span>nothing is running</span>
+{% endif %}{% endif %}</div>

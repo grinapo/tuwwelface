@@ -1,0 +1,4 @@
+<nav class="path" aria-label="Path"><a href="/media">Media</a> &gt; <bdi>{{ file|visible }}</bdi></nav>
+<h1><span class="id">{{ file|visible }}</span></h1>
+{% if !is_local %}<p class="muted">This file belongs to another server. It is only known here if this server has stored a copy.</p>
+{% endif %}

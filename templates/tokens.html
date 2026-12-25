@@ -1,0 +1,17 @@
+<h1>Registration tokens</h1>
+<p><a href="/tokens/new">Create a token</a></p>
+<p class="muted">Whoever knows a token can register an account with it. Only valid tokens are listed, as the server forgets the others. If accounts are managed by an external authentication service (MAS), the server offers no tokens.</p>
+{% let (headers, pager) = (list.headers, &list.pager) %}{% include "pager.html" %}
+{% if !list.shown.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for token in list.shown %}<tr>
+<td class="id">{% if token.can_be_changed() %}<form class="inline" method="post" action="/tokens/change"><input type="hidden" name="token" value="{{ token.token }}"><button class="tool">Change</button></form> {% endif %}<span>{{ token.token|visible }}</span></td>
+<td class="number">{% if let Some(used) = token.completed %}{{ used }}{% else %}not known{% endif %}</td>
+<td class="number">{% if let Some(allowed) = token.uses_allowed %}{{ allowed }}{% else %}no limit{% endif %}</td>
+<td class="time">{{ format::moment(token.expiry_time, "no limit") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+<p class="muted">For tokens from the configuration of the server, uses are not counted and always shown as 0.</p>
+{% endif %}

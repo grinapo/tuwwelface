@@ -1,0 +1,5 @@
+<nav class="path" aria-label="Path"><a href="/rooms">Rooms</a> &gt; <bdi>{{ id|visible }}</bdi></nav>
+<h1>{% if let Some(name) = name %}<bdi>{{ name|visible }}</bdi> {% endif %}<span class="id">{{ id|visible }}</span></h1>
+<nav class="tabs" aria-label="Pages of this room">
+{% for tab in RoomTab::ALL %}<a href="{{ tab.address(id) }}"{% if tab == current %} aria-current="page"{% endif %}>{{ tab.label() }}</a>
+{% endfor %}</nav>

@@ -1,0 +1,10 @@
+<section>
+<h1>Measurements</h1>
+<p>Asks the homeserver for samples of everything that tuwwelface shows, and adds times, sizes, numbers and field names to <span class="id">{{ file|visible }}</span>. The file is meant for the developers. It contains no names, IDs, addresses or texts; read it before you pass it on.</p>
+<p>Nothing is changed. This puts load on the homeserver for some minutes. Stay logged in until it is done.</p>
+{% if running %}<p><strong>Running.</strong> The status line shows it; reload this page to see whether it is done.</p>
+{% else %}<form method="post" action="/devtest">
+<p><label><input type="checkbox" name="messages" value="true"> Also read messages of a few rooms, to check paging. Their content is not recorded. The homeserver may fetch older messages from other servers.</label></p>
+<button class="tool">Start measuring</button>
+</form>
+{% endif %}</section>

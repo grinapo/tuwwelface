@@ -1,0 +1,4 @@
+<section class="outcome">
+<p{% if notice.failed %} class="failure"{% endif %}>{{ notice.text|visible }}</p>
+<p>{% for (address, label) in notice.links %}<a href="{{ address }}">{{ label|visible }}</a> {% endfor %}<a href="/notices">All results</a></p>
+</section>

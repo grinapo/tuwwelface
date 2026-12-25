@@ -1,0 +1,12 @@
+<section>
+{% if connections.is_empty() %}<p>No connections are known.</p>
+{% else %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for connection in connections %}<tr>
+<td class="id">{% if let Some(ip) = connection.ip %}{{ ip|visible }}{% else %}not known{% endif %}</td>
+<td class="time">{{ format::moment(connection.last_seen, "not known") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% endif %}<p class="muted">This is the latest connection of each device. The server provides neither older ones nor the program used.</p>
+</section>

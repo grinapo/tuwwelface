@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% for part in title %}{{ part|visible }} - {% endfor %}tuwwelface</title>
+<link rel="icon" href="{{ assets }}/icons/app.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ assets }}/fonts.css">
+<link rel="stylesheet" href="{{ assets }}/themes/{{ theme }}.css">
+<link rel="stylesheet" href="{{ assets }}/layout.css">
+{% if user.is_some() %}<meta name="htmx-config" content='{"history":false,"noSwap":[204,304,"4xx","5xx"]}'>
+<script src="{{ assets }}/htmx.min.js" defer></script>
+<script src="{{ assets }}/select.js" defer></script>
+{% endif %}</head>
+<body>
+<header class="top">
+<a class="brand" href="/">tuwwelface</a>
+<form method="post" action="/theme">
+<input type="hidden" name="theme" value="{{ next_theme }}">
+<input type="hidden" name="return_to" value="{{ address }}">
+<button class="tool" title="Change theme to {{ next_theme }}"><span class="icon icon-theme" aria-hidden="true"></span><span class="label">Theme: {{ theme }}</span></button>
+</form>
+{% if user.is_some() %}<form method="post" action="/refresh">
+<input type="hidden" name="return_to" value="{{ address }}">
+<button class="tool" title="Ask the homeserver again"><span class="icon icon-refresh" aria-hidden="true"></span><span class="label">Refresh</span></button>
+</form>
+{% else %}<a class="tool" href="{{ address }}" title="Load this page again"><span class="icon icon-refresh" aria-hidden="true"></span><span class="label">Refresh</span></a>
+{% endif %}<span class="updated">updated {{ updated }}</span>
+{% if let Some(user) = user %}{% if devtest %}<a class="tool" href="/devtest">Measure</a>
+{% endif %}<a class="tool" href="/notices">Notices{% if notices > 0 %} ({{ notices }}){% endif %}</a>
+<a class="user" href="{{ link::user(user) }}">{{ user|visible }}</a>
+<form method="post" action="/logout"><button class="tool">Log out</button></form>
+{% else %}<a class="tool" href="/login?return_to={{ address|urlencode_strict }}">Log in</a>
+{% endif %}</header>
+<nav class="menu" aria-label="Sections">
+<ul>
+{% for item in Section::ALL %}<li><a href="/{{ item.slug() }}"{% if section == Some(*item) %} aria-current="page"{% endif %}>{{ item.label() }}</a></li>
+{% endfor %}</ul>
+</nav>
+<footer class="bottom">
+<div class="about">
+<span>tuwwelface {{ version }}</span>
+<span>AGPL-3.0-or-later</span>
+<a href="{{ source_url }}" rel="noreferrer">Source code</a>
+<span>{{ homeserver }}</span>
+</div>
+{% include "status.html" %}</footer>
+<main>
+

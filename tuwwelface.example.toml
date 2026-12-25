@@ -1,0 +1,42 @@
+# Example configuration of tuwwelface. Start with: tuwwelface --config FILE
+# Durations are a whole number followed by s, m, h or d.
+
+# Address to listen on. A reverse proxy in front of it provides HTTPS.
+listen = "127.0.0.1:8480"
+# Address under which browsers reach this service. Must be https, except on a
+# loopback address.
+#
+# It must be exactly what the browser's address bar shows: scheme, host name and
+# port. The port may be left out only if it is the default one (443 for https,
+# 80 for http). "localhost" and "127.0.0.1" are different addresses.
+#
+# If it does not match, pages are still shown, but login and every other button
+# fail with "Request refused", and the log says "request refused: not from this
+# service's own pages" together with the address the browser used.
+#
+# For a test without a reverse proxy: public_url = "http://127.0.0.1:8480"
+public_url = "https://admin.example.org"
+
+[homeserver]
+# Address used by tuwwelface.
+url = "http://127.0.0.1:8008"
+# Address used by browsers, for single sign-on.
+public_url = "https://matrix.example.org"
+# Time limit of one request, 1s to 1h.
+timeout = "60s"
+
+[session]
+# Time from the last activity until a login expires: 1h to 400d, or "infinite",
+# which means 400d.
+lifetime = "12h"
+
+[ui]
+# Must be writable only by root or the deploying user.
+asset_dir = "/usr/share/tuwwelface/assets"
+# Name of a file in themes/ of the asset directory, without ".css".
+theme = "dark"
+# External hosts used by fonts.css, such as ["https://fonts.gstatic.com"].
+font_hosts = []
+# Where users can obtain the source of the running version. If you modified
+# tuwwelface, the AGPL requires that this leads to your version.
+source_url = "https://hedge.grin.hu/s/MScsACYPjF"

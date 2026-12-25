@@ -1,0 +1,11 @@
+<section>
+<dl>
+<dt>State</dt><dd>{% if self::is_failing(server) %}<span class="mark warning">{{ self::state(server) }}</span>{% else %}{{ self::state(server) }}{% endif %}</dd>
+<dt>Failing since</dt><dd>{{ format::moment(server.failure_ts, "no failures") }}</dd>
+<dt>Latest failure</dt><dd>{{ format::moment(server.retry_last_ts, "no failures") }}</dd>
+<dt>Pause after it</dt><dd>{% if let Some(pause) = self::pause(server) %}{{ pause }}{% else %}none{% endif %}</dd>
+<dt>Next attempt</dt><dd>{% if self::is_past(server) %}at any time{% else %}{{ format::moment(&self::next_attempt(server), "at any time") }}{% if self::next_attempt(server).is_some() %} or later{% endif %}{% endif %}</dd>
+</dl>
+{% if self::is_past(server) %}<p class="muted">The pause after the failure is over. The server may not have been contacted since, so whether it can be reached now is not known. A reset removes the record.</p>
+{% endif %}<p><a href="{{ link::server(server.server) }}/reset">Reset connection</a></p>
+</section>

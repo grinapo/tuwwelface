@@ -1,0 +1,21 @@
+<h1>Users</h1>
+<p><a href="/users/new">Create a user</a></p>
+<form class="filter" method="get" action="/users">
+<label>Search <input type="search" name="q" value="{{ search }}" maxlength="255" autocapitalize="none" spellcheck="false" placeholder="name or @id:server"></label>
+<label>Show <select name="show">{% for (value, label, chosen) in show %}<option value="{{ value }}"{% if *chosen %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+{% if !sort.is_empty() %}<input type="hidden" name="sort" value="{{ sort }}">
+{% endif %}<button class="tool">Apply</button>
+</form>
+{% include "pager.html" %}
+{% if !users.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for user in users %}<tr>
+<td class="id"><a href="{{ link::user(user.name) }}">{{ user.name|visible }}</a></td>
+<td>{% if let Some(name) = user.displayname %}<bdi>{{ name|visible }}</bdi>{% endif %}</td>
+<td>{% for state in self::states(user) %}<span class="mark{% if state != "administrator" %} warning{% endif %}">{{ state }}</span> {% endfor %}</td>
+<td class="time">{{ format::moment(user.last_seen_ts, "never") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

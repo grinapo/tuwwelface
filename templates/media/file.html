@@ -1,0 +1,17 @@
+<section>
+<dl>
+<dt>Server</dt><dd>{% if file.server.as_str() == server %}{{ server }} (this server){% else %}<a class="id" href="{{ link::server(file.server.as_str()) }}">{{ file.server }}</a>{% endif %}</dd>
+<dt>Uploaded by</dt><dd>{% if let Some(person) = details.user_id %}{% include "person.html" %}{% else %}not known{% endif %}</dd>
+<dt>File name</dt><dd>{% if let Some(name) = details.upload_name %}<bdi>{{ name|visible }}</bdi>{% else %}not known{% endif %}</dd>
+<dt>Type</dt><dd>{% if details.media_type.is_empty() %}not known{% else %}<span class="id">{{ details.media_type|visible }}</span>{% endif %}</dd>
+<dt>Size</dt><dd>{% if let Some(size) = details.media_length %}{{ format::size(size) }}{% else %}not known{% endif %}</dd>
+<dt>Stored</dt><dd>{{ format::moment(details.created_ts, "not known") }}</dd>
+</dl>
+{% if file.server.as_str() == server %}<p><a href="{{ address }}/delete">Delete this file</a></p>
+{% endif %}<h2>Preview</h2>
+{% match preview %}{% when Preview::Shown %}<p><img class="preview" src="{{ address }}/thumbnail?size=large" alt="Preview of the file"></p>
+<p class="muted">A crossed-out picture means that there is no preview. The log of tuwwelface tells why.</p>
+{% when Preview::Offered %}<p><a href="{{ address }}?preview=show">Show preview</a></p>
+<p class="muted">For this, your server may ask {{ file.server }}, which can notice it, and store what it receives.</p>
+{% when Preview::None %}<p>There is no preview, as {% if self.may_be_encrypted() %}the type of the file is not known. Files from encrypted rooms look like this, and the server cannot read them.{% else %}only pictures have one.{% endif %}</p>
+{% endmatch %}</section>

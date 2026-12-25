@@ -1,0 +1,13 @@
+{% include "pager.html" %}
+{% if !files.is_empty() %}<form class="selection" method="post" action="/media/selected/choose">
+<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for file in files %}<tr>
+<td class="id">{% if let Some(target) = link::mxc(file.address) %}{% if file.is_local %}{% include "thumbnail.html" %}{% endif %}{% if file.is_local %}<input type="checkbox" name="file" value="{{ link::encoded(file.address) }}" aria-label="Choose this file"> {% endif %}<a href="{{ target }}">{{ file.address|visible }}</a>{% else %}{{ file.address|visible }}{% endif %}</td>
+<td>{{ file.origin() }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "select_files.html" %}</form>
+{% include "pager.html" %}
+{% endif %}<p class="muted">Files in encrypted messages are not known to the server and missing here. A crossed-out picture means that a file has no preview. Previews of files of other servers are only on the pages of the files.</p>

@@ -1,0 +1,17 @@
+/* Light theme. A theme sets every variable below and nothing else. */
+:root {
+  color-scheme: light;
+  --font-text: "Marmelad", system-ui, sans-serif;
+  --font-code: ui-monospace, monospace;
+  --page: #f7fcfc;
+  --surface: #e4f4f4;
+  --border: #8cbcbe;
+  --text: #0c2527;
+  --muted: #3c5f61;
+  --link: #005f73;
+  --accent: #00686a;
+  --button: #00686a;
+  --button-text: #ffffff;
+  --selected: #c2e8e8;
+  --problem: #96260f;
+}

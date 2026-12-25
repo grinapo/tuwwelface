@@ -1,0 +1,22 @@
+<h1>Media</h1>
+<p class="muted">The server has no list of all files. They are listed per user, on the page "Media" of the user, and per room.</p>
+<form class="filter" method="get" action="/media/find">
+<label>Go to file <input name="address" maxlength="600" size="40" autocapitalize="none" spellcheck="false" placeholder="mxc://server/id" required></label>
+<button class="tool">Show</button>
+</form>
+<p><a href="/media/cleanup">Delete old files</a> <a href="/media/purge-cache">Purge copies of files of other servers</a></p>
+<h2>Users who uploaded files</h2>
+{% let (action, hint) = ("/media", "name or ID of a user") %}{% include "search.html" %}
+{% let (headers, pager) = (list.headers, &list.pager) %}{% include "pager.html" %}
+{% if !list.shown.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for user in list.shown %}<tr>
+<td class="id"><a href="{{ link::user(user.user_id) }}/media">{{ user.user_id|visible }}</a></td>
+<td>{% if let Some(name) = user.displayname %}<bdi>{{ name|visible }}</bdi>{% endif %}</td>
+<td class="number">{{ user.media_count }}</td>
+<td class="number">{{ format::size(user.media_length) }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

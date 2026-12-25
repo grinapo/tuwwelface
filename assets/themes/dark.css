@@ -1,0 +1,17 @@
+/* Dark theme. A theme sets every variable below and nothing else. */
+:root {
+  color-scheme: dark;
+  --font-text: "Marmelad", system-ui, sans-serif;
+  --font-code: ui-monospace, monospace;
+  --page: #0b1517;
+  --surface: #122326;
+  --border: #2c5559;
+  --text: #e2f3f2;
+  --muted: #9cc0bf;
+  --link: #5fe0ec;
+  --accent: #40e0d0;
+  --button: #0e5a60;
+  --button-text: #f2ffff;
+  --selected: #1a4448;
+  --problem: #ffb3a3;
+}

@@ -1,0 +1,5 @@
+<nav class="path" aria-label="Path"><a href="/users">Users</a> &gt; <bdi>{{ id|visible }}</bdi></nav>
+<h1>{% if let Some(name) = name %}<bdi>{{ name|visible }}</bdi> <span class="id">{{ id|visible }}</span>{% else %}<span class="id">{{ id|visible }}</span>{% endif %}</h1>
+<nav class="tabs" aria-label="Pages of this user">
+{% for tab in UserTab::ALL %}<a href="{{ tab.address(id) }}"{% if tab == current %} aria-current="page"{% endif %}>{{ tab.label() }}</a>
+{% endfor %}</nav>

@@ -1,0 +1,6 @@
+<nav class="path" aria-label="Path"><a href="/federation">Federation</a> &gt; <bdi>{{ name|visible }}</bdi></nav>
+<h1><span class="id">{{ name|visible }}</span></h1>
+<nav class="tabs" aria-label="Pages of this server">
+{% for tab in ServerTab::ALL %}<a href="{{ tab.address(name) }}"{% if tab == current %} aria-current="page"{% endif %}>{{ tab.label() }}</a>
+{% endfor %}</nav>
+<p class="muted">Only servers that share a room with this one, or could not be reached recently, are known here.</p>

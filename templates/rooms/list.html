@@ -1,0 +1,23 @@
+<h1>Rooms</h1>
+<form class="filter" method="get" action="/rooms">
+<label>Search <input type="search" name="q" value="{{ search }}" maxlength="255" autocapitalize="none" spellcheck="false" placeholder="name, #alias or complete !id"></label>
+<label>Show <select name="show">{% for (value, label, chosen) in show %}<option value="{{ value }}"{% if *chosen %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+{% if !sort.is_empty() %}<input type="hidden" name="sort" value="{{ sort }}">
+{% endif %}<button class="tool">Apply</button>
+</form>
+{% include "pager.html" %}
+{% if !rooms.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for room in rooms %}<tr>
+<td>{% if let Some(name) = room.label() %}<bdi>{{ name|visible }}</bdi>{% endif %}</td>
+<td class="id"><a href="{{ link::room(room.room_id) }}">{{ room.room_id|visible }}</a></td>
+<td class="number">{{ room.joined_members }}</td>
+<td class="number">{{ room.joined_local_members }}</td>
+<td>{% for mark in self::marks(room) %}<span class="mark">{{ mark }}</span> {% endfor %}</td>
+<td class="number">{% if let Some(version) = room.version %}{{ version|visible }}{% endif %}</td>
+<td class="number">{{ room.state_events }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

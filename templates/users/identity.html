@@ -1,0 +1,14 @@
+<section>
+{% if ids.is_empty() %}<p>No e-mail address or telephone number is known.</p>
+{% else %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for id in ids %}<tr>
+<td>{{ id.medium|visible }}</td>
+<td><bdi>{{ id.address|visible }}</bdi></td>
+<td class="time">{{ format::moment(id.validated_at, "not provided") }}</td>
+<td class="time">{{ format::moment(id.added_at, "not provided") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% endif %}<p class="muted">The server does not report identities used for single sign-on.</p>
+</section>

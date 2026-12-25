@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+
+export CARGO_TARGET_DIR = $(CURDIR)/debian/target
+PACKAGE = $(CURDIR)/debian/tuwwelface
+
+%:
+	dh $@
+
+# The copyright file refers to the licence text as it is.
+override_dh_compress:
+	dh_compress -XLICENSE
+
+override_dh_auto_clean:
+	rm -rf debian/target
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_test:
+	cargo test --release --locked
+
+override_dh_auto_install:
+	install -D -m 0755 debian/target/release/tuwwelface $(PACKAGE)/usr/bin/tuwwelface
+	install -d $(PACKAGE)/usr/share/tuwwelface
+	cp -R assets $(PACKAGE)/usr/share/tuwwelface/
+	install -D -m 0644 tuwwelface.example.toml $(PACKAGE)/etc/tuwwelface/tuwwelface.toml
+	install -D -m 0755 packaging/runit/run $(PACKAGE)/etc/sv/tuwwelface/run
+	install -D -m 0755 packaging/runit/log/run $(PACKAGE)/etc/sv/tuwwelface/log/run

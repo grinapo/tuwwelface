@@ -1,0 +1,1 @@
+<pre>{% for part in self::linked_json(room, value) %}{% if let Some(address) = part.link %}<a href="{{ address }}">{{ part.text }}</a>{% else %}{{ part.text }}{% endif %}{% endfor %}</pre>

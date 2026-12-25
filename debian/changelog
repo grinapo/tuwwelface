@@ -1,0 +1,24 @@
+tuwwelface (0.1.0~rc1) unstable; urgency=medium
+
+  * Licence is AGPL-3.0-or-later
+  * Release script; GitHub workflows for tests and release artifacts
+  * The room list can be limited to spaces
+  * Old files are counted before deletion; days in the future are refused
+  * Delete selected files; shift-click selects a range
+  * Delete the files of this server that a room mentions
+  * Event IDs in the data of events are links
+  * Old federation failures are no longer shown as "failing"
+  * Login by single sign-on
+  * README, Debian package, runit service, nginx and init examples
+  * Configuration file, page frame, dark and light theme, asset directory
+  * Login with password or access token, sessions, status line
+  * User list and pages of a user, read-only; sortable tables
+  * Room list and pages of a room, read-only; message content only on request
+  * Media with previews, room directory, federation, tasks, registration tokens,
+    read-only; page explaining where abuse reports go
+  * Changes to users, rooms, files, federation and registration tokens, each
+    with a confirmation; task progress
+  * Log of requests to the homeserver, logins, logouts and changes
+  * Read-only measurements of the homeserver (--devtest)
+
+ -- Peter Gervai <tuwwelface@grin.hu>  Fri, 25 Dec 2026 12:00:00 +0000

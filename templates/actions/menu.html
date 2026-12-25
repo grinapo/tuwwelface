@@ -1,0 +1,6 @@
+<section>
+<p class="muted">Each action is shown with its effect before it is carried out.</p>
+<dl>
+{% for choice in choices %}<dt><a href="{{ choice.address }}">{{ choice.label }}</a></dt><dd>{{ choice.description }}</dd>
+{% endfor %}</dl>
+</section>

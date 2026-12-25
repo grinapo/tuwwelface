@@ -1,0 +1,1 @@
+{% if let Some(name) = room.name %}<bdi>{{ name|visible }}</bdi> {% endif %}<a class="id" href="{{ link::room(room.id) }}">{{ room.id|visible }}</a>

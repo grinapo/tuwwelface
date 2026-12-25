@@ -1,0 +1,19 @@
+<p class="path"><a href="{{ back.0 }}">{{ back.1|visible }}</a></p>
+{% for form in forms %}<section class="action">
+<h2>{{ form.heading|visible }}</h2>
+{% for effect in form.effects %}<p>{{ effect|visible }}</p>
+{% endfor %}{% if !form.items.is_empty() %}<ul>
+{% for item in form.items %}<li class="id">{{ item|visible }}</li>
+{% endfor %}</ul>
+{% endif %}<form method="post" action="{{ form.address }}">
+<input type="hidden" name="ticket" value="{{ form.ticket }}">
+{% for field in form.fields %}{% if field.kind == "hidden" %}<input type="hidden" name="{{ field.name }}" value="{{ field.value|form_value|safe }}">
+{% elif field.kind == "checkbox" %}<label class="check"><input type="checkbox" name="{{ field.name }}" value="yes"{% if field.checked %} checked{% endif %}> {{ field.label|visible }}</label>
+{% elif field.kind == "textarea" %}<label>{{ field.label|visible }} <textarea name="{{ field.name }}" rows="4"{% if field.required %} required{% endif %}>
+{{ field.value|form_value|safe }}</textarea></label>
+{% else %}<label>{{ field.label|visible }} <input type="{{ field.kind }}" name="{{ field.name }}" value="{{ field.value|form_value|safe }}"{% if field.kind == "password" %} autocomplete="new-password"{% else %} autocomplete="off"{% endif %}{% if field.kind == "number" %} min="0"{% endif %}{% if field.required %} required{% endif %}></label>
+{% endif %}{% endfor %}{% if let Some(typed) = form.typed %}<label><span>This cannot be undone. To confirm, type <span class="id">{{ typed|visible }}</span></span> <input name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+{% endif %}<button class="tool{% if form.typed.is_some() %} danger{% endif %}">{{ form.button }}</button>
+</form>
+</section>
+{% endfor %}

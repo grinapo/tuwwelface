@@ -1,0 +1,13 @@
+{% include "pager.html" %}
+{% if !events.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for event in events %}<tr>
+<td class="id">{% if let Some(address) = link::event(room, event.event_id) %}<a href="{{ address }}">{{ event.event_id|visible }}</a>{% else %}{{ event.event_id|visible }}{% endif %}</td>
+<td class="number">{% if let Some(depth) = event.depth %}{{ depth }}{% else %}not known{% endif %}</td>
+<td class="number">{% if let Some(group) = event.state_group %}{{ group }}{% else %}not known{% endif %}</td>
+<td class="time">{{ format::moment(event.received_ts, "not known") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}<p class="muted">New events are attached to these. A room normally has one or a few; many of them slow the server down.</p>

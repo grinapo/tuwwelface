@@ -1,0 +1,18 @@
+<h1>Room directory</h1>
+<p class="muted">These rooms are published by this server. Everybody can find them.</p>
+{% let (action, hint) = ("/directory", "name, topic, #alias or !id") %}{% include "search.html" %}
+{% let (headers, pager) = (list.headers, &list.pager) %}{% include "pager.html" %}
+{% if !list.shown.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for room in list.shown %}<tr>
+<td>{% if let Some(name) = room.name %}<bdi>{{ name|visible }}</bdi>{% endif %}{% if let Some(topic) = room.topic %}<div class="muted topic"><bdi>{{ topic|visible }}</bdi></div>{% endif %}</td>
+<td class="id">{% if let Some(alias) = room.canonical_alias %}<bdi>{{ alias|visible }}</bdi>{% endif %}</td>
+<td class="id"><a href="{{ link::room(room.room_id) }}">{{ room.room_id|visible }}</a></td>
+<td class="number">{{ room.num_joined_members }}</td>
+<td>{% if let Some(rule) = room.join_rule %}{{ rule|visible }}{% endif %}</td>
+<td>{% for mark in self::marks(room) %}<span class="mark">{{ mark }}</span> {% endfor %}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

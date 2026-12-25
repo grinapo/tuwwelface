@@ -1,0 +1,12 @@
+<p>{% if only_local %}Only members from this server are shown. <a href="{{ other_view }}">Show all members</a>{% else %}All members are shown. <a href="{{ other_view }}">Show local members only</a>{% endif %}</p>
+{% include "pager.html" %}
+{% if !members.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for person in members %}<tr>
+<td>{% include "person.html" %}</td>
+<td class="id">{% if let Some(id) = UserId::parse(person) %}{{ id.server() }}{% endif %}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}<p class="muted">Display names, invitations and bans are in the state, as events of the type m.room.member.</p>

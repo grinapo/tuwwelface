@@ -1,0 +1,3 @@
+<thead><tr>
+{% for header in headers %}<th scope="col"{% if header.is_number %} class="number"{% endif %}{% if let Some(state) = header.state %} aria-sort="{{ state }}"{% endif %}><a href="{{ header.address }}" title="{{ header.next }}">{{ header.label }}</a></th>
+{% endfor %}</tr></thead>

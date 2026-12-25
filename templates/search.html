@@ -1,0 +1,5 @@
+<form class="filter" method="get" action="{{ action }}">
+<label>Search <input type="search" name="q" value="{{ list.search }}" maxlength="255" autocapitalize="none" spellcheck="false" placeholder="{{ hint }}"></label>
+{% if !list.sort.is_empty() %}<input type="hidden" name="sort" value="{{ list.sort }}">
+{% endif %}<button class="tool">Apply</button>
+</form>

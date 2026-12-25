@@ -1,0 +1,9 @@
+<section>
+<h1>Start</h1>
+<dl>
+<dt>Logged in as</dt><dd><a href="{{ link::user(user) }}">{{ user|visible }}</a></dd>
+<dt>Access token</dt><dd>{% if own_token %}obtained by tuwwelface, revoked when logging out{% else %}entered by you, stays valid after logging out{% endif %}</dd>
+<dt>Homeserver</dt><dd>{{ homeserver }}</dd>
+<dt>Version</dt><dd>tuwunel {{ version|visible }}</dd>
+</dl>
+</section>

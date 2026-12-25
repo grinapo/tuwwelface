@@ -1,0 +1,17 @@
+<h1>Scheduled tasks</h1>
+<p class="muted">These are the tasks started by administrators, such as deleting a room. The server forgets them after 7 days, and whenever it is restarted. It tells nothing about its other work.</p>
+{% let (action, hint) = ("/tasks", "action, target or state") %}{% include "search.html" %}
+{% let (headers, pager) = (list.headers, &list.pager) %}{% include "pager.html" %}
+{% if !list.shown.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for task in list.shown %}<tr>
+<td class="id"><a href="{{ link::task(task.id) }}">{{ task.id|visible }}</a></td>
+<td>{{ self::action(task)|visible }}</td>
+<td>{% include "tasks/target.html" %}</td>
+<td><span class="mark{% if task.status == "failed" %} warning{% endif %}">{{ task.status|visible }}</span></td>
+<td class="time">{{ format::moment(&self::scheduled(task), "not known") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

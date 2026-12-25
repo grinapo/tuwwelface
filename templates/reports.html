@@ -1,0 +1,6 @@
+<section>
+<h1>Abuse reports</h1>
+<p>The server keeps no list of reports that could be shown here. When a user reports a message, a room or another user, tuwunel posts this as a message to its admin room.</p>
+<p>To read reports, join that room with a Matrix client. Its alias is <span class="id">{{ admin_room }}</span>. <a href="{{ link::with_query("/rooms", [("q", admin_room)]) }}">Find the room</a></p>
+<p class="muted">If the option <span class="id">report_room</span> is set in the configuration of tuwunel, reports are posted to that room instead.</p>
+</section>

@@ -1,0 +1,14 @@
+<section>
+<dl>
+<dt>User ID</dt><dd class="id">{{ user.name|visible }}</dd>
+<dt>Display name</dt><dd>{% if let Some(name) = user.displayname %}<bdi>{{ name|visible }}</bdi>{% else %}none{% endif %}</dd>
+<dt>Picture</dt><dd>{% if let Some(address) = user.avatar_url %}{% if let Some(target) = link::mxc(address) %}<a class="id" href="{{ target }}">{{ address|visible }}</a>{% else %}<span class="id">{{ address|visible }}</span>{% endif %}{% else %}none{% endif %}</dd>
+<dt>Administrator</dt><dd>{{ format::yes_no(user.admin) }}</dd>
+<dt>Locked</dt><dd>{{ format::yes_no(user.locked) }}</dd>
+<dt>Suspended</dt><dd>{{ format::yes_no(user.suspended) }}</dd>
+<dt>Deactivated</dt><dd>{{ format::yes_no(user.deactivated) }}</dd>
+<dt>Erased</dt><dd>{{ format::yes_no(user.erased) }}</dd>
+<dt>Last seen</dt><dd>{{ format::moment(user.last_seen_ts, "never") }}</dd>
+<dt>Created</dt><dd>{{ format::moment_from_seconds(user.creation_ts, "not provided by the server") }}</dd>
+</dl>
+</section>

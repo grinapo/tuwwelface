@@ -1,0 +1,16 @@
+<section>
+{% if devices.is_empty() %}<p>The user has no devices.</p>
+{% else %}<form method="post" action="{{ delete }}">
+<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for device in devices %}<tr>
+<td class="id"><input type="checkbox" name="device" value="{{ link::encoded(device.device_id) }}" aria-label="Choose this device"> <span>{{ device.device_id|visible }}</span>{% if device.dehydrated == Some(true) %} <span class="mark">dehydrated</span>{% endif %}</td>
+<td>{% if let Some(name) = device.display_name %}<bdi>{{ name|visible }}</bdi>{% endif %}</td>
+<td class="id">{% if let Some(ip) = device.last_seen_ip %}{{ ip|visible }}{% else %}not known{% endif %}</td>
+<td class="time">{{ format::moment(device.last_seen_ts, "not known") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+<p><button class="tool">Log out chosen devices</button></p>
+</form>
+{% endif %}</section>

@@ -1,0 +1,1 @@
+{% if let Some(id) = task.resource_id %}{% if let Some(address) = link::target(id, server) %}<a class="id" href="{{ address }}">{{ id|visible }}</a>{% else %}<span class="id">{{ id|visible }}</span>{% endif %}{% else %}not known{% endif %}

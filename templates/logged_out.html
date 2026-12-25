@@ -1,0 +1,7 @@
+<section>
+<h1>Logged out</h1>
+{% if let Some(problem) = problem %}<p class="failure">The access token could not be revoked and may still be valid: {{ problem }}</p>
+<p>Revoking it is tried again every minute while tuwwelface runs. You can also remove the device named "tuwwelface" in a Matrix client.</p>
+{% endif %}{% if kept_token %}<p>The access token you entered was forgotten here, but is still valid.</p>
+{% endif %}<p><a href="/">Log in again</a></p>
+</section>

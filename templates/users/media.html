@@ -1,0 +1,16 @@
+{% include "pager.html" %}
+{% if !media.is_empty() %}<form class="selection" method="post" action="/media/selected/choose">
+<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for file in media %}<tr>
+<td class="id">{% let target = link::media(server, file.media_id) %}{% if self::is_picture(file.media_type) %}{% include "thumbnail.html" %}{% endif %}<input type="checkbox" name="file" value="{{ link::encoded(&format!("mxc://{}/{}", self.server, file.media_id)) }}" aria-label="Choose this file"> <a href="{{ target }}">{{ file.media_id|visible }}</a></td>
+<td><bdi>{{ file.upload_name|visible }}</bdi></td>
+<td>{{ file.media_type|visible }}</td>
+<td class="number">{% if let Some(size) = file.media_length %}{{ format::size(size) }}{% else %}not known{% endif %}</td>
+<td class="time">{{ format::moment(file.created_ts, "not known") }}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "select_files.html" %}</form>
+{% include "pager.html" %}
+{% endif %}

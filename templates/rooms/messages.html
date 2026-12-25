@@ -1,0 +1,19 @@
+<section>
+<p class="muted">The latest event comes first. At the start of the stored events, the homeserver may ask other servers for older ones and store them.</p>
+{% if shows_content %}<p>The content is shown, and this was logged. <a href="{{ other_view }}">Hide content</a></p>
+{% else %}<p>The content is hidden, as it may be private. Showing it is logged. <a href="{{ other_view }}">Show content</a></p>
+{% endif %}{% include "rooms/turns.html" %}
+{% if events.is_empty() %}<p>There are no events in this part.</p>
+{% else %}<div class="table"><table>
+<thead><tr><th scope="col">Time</th><th scope="col">Sender</th><th scope="col">Type</th>{% if shows_content %}<th scope="col">Content</th>{% endif %}</tr></thead>
+<tbody>
+{% for event in events %}<tr>
+<td class="time">{% if let Some(address) = link::event(room, event.event_id) %}<a href="{{ address }}">{{ format::moment(event.origin_server_ts, "not known") }}</a>{% else %}{{ format::moment(event.origin_server_ts, "not known") }}{% endif %}</td>
+<td>{% let person = event.sender %}{% include "person.html" %}</td>
+<td class="id">{{ event.kind|visible }}{% if event.state_key.is_some() %} <span class="mark">state</span>{% endif %}{% if event.is_redacted() %} <span class="mark warning">redacted</span>{% endif %}</td>
+{% if shows_content %}<td>{% match Content::of(event) %}{% when Content::Message { kind, text, file } %}{% if let Some(kind) = kind %}<span class="mark">{{ kind|visible }}</span> {% endif %}<p class="text"><bdi>{{ format::visible_lines(text) }}</bdi></p>{% if let Some(file) = file %}{% if let Some(target) = link::mxc(file) %}<a class="id" href="{{ target }}">{{ file|visible }}</a>{% else %}<span class="id">{{ file|visible }}</span>{% endif %}{% endif %}{% when Content::Other(value) %}{% include "rooms/json.html" %}{% endmatch %}</td>{% endif %}
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "rooms/turns.html" %}
+{% endif %}</section>

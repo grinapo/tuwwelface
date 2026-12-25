@@ -1,0 +1,16 @@
+<section{% if self.is_running() %} hx-get="{{ link::task(id) }}/state" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+{% if let Some(task) = task %}<dl>
+<dt>Action</dt><dd>{{ self::action(task)|visible }}</dd>
+<dt>Target</dt><dd>{% include "tasks/target.html" %}</dd>
+<dt>State</dt><dd><span class="mark{% if task.status == "failed" %} warning{% endif %}">{{ task.status|visible }}</span></dd>
+<dt>Scheduled</dt><dd>{{ format::moment(&self::scheduled(task), "not known") }}</dd>
+{% if let Some(error) = task.error %}<dt>Error</dt><dd class="failure">{{ error|visible }}</dd>
+{% endif %}</dl>
+{% if self.is_running() %}<p class="muted">This part of the page is updated while the task runs.</p>
+{% endif %}{% if let Some(room) = room %}{% match room %}{% when RoomLeft::Gone %}<p>Checked: the server does not know the room any more.</p>
+{% when RoomLeft::Known %}<p class="failure">The server still knows the room. If removing its data was requested, this failed, although the task is reported as complete.</p>
+{% when RoomLeft::Unknown(problem) %}<p class="failure">It could not be checked whether the room is gone: {{ problem|visible }}</p>
+{% endmatch %}{% endif %}{% if let Some(result) = task.result %}<h2>Result</h2>
+<pre>{{ format::json(result) }}</pre>
+{% endif %}{% else %}<p>The server does not know this task. It forgets tasks after 7 days, and whenever it is restarted.</p>
+{% endif %}</section>

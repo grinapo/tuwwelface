@@ -1,0 +1,18 @@
+Source: tuwwelface
+Section: web
+Priority: optional
+Maintainer: Peter Gervai <tuwwelface@grin.hu>
+Build-Depends: debhelper-compat (= 13), cargo (>= 1.100.1), rustc (>= 1.100.1)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: tuwwelface
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, adduser
+Recommends: runit, nginx
+Description: web administration interface for the tuwunel Matrix homeserver
+ Administrators of a tuwunel homeserver can look at and change users, rooms,
+ media, federation and registration tokens in the browser.
+ .
+ The access tokens stay in the service; the browser only gets a session cookie.
+ A runit service is installed but not enabled.

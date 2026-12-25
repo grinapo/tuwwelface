@@ -1,0 +1,15 @@
+<h1>Notices</h1>
+<p class="muted">Results of the changes you made since logging in, the newest first.</p>
+<section>
+{% if notices.is_empty() %}<p>Nothing was changed yet.</p>
+{% else %}<div class="table"><table>
+<thead><tr><th scope="col">Time</th><th scope="col">Result</th><th scope="col">Pages</th></tr></thead>
+<tbody>
+{% for notice in notices %}<tr>
+<td class="time">{{ format::date_and_time(notice.time) }}</td>
+<td{% if notice.failed %} class="failure"{% endif %}>{{ notice.text|visible }}</td>
+<td>{% for (address, label) in notice.links %}<a href="{{ address }}">{{ label|visible }}</a> {% endfor %}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% endif %}</section>

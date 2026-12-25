@@ -1,0 +1,32 @@
+# Checks and tests of every push and pull request; also used by release.yml.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Debian, as the package is for Debian; the tag is the MSRV of Cargo.toml.
+    container: rust:1.100.1-trixie
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3 git
+          rustup component add rustfmt clippy
+      - name: Release script tests
+        run: python3 -m unittest discover -s scripts
+      - name: Format
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Test
+        run: cargo test --locked

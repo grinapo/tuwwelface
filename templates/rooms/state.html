@@ -1,0 +1,14 @@
+{% include "pager.html" %}
+{% if !events.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for event in events %}<tr>
+<td class="id">{{ event.kind|visible }}</td>
+<td>{% if let Some(person) = event.state_key %}{% include "person.html" %}{% endif %}</td>
+<td>{% let person = event.sender %}{% include "person.html" %}</td>
+<td class="time">{% if let Some(address) = link::event(room, event.event_id) %}<a href="{{ address }}">{{ format::moment(event.origin_server_ts, "not known") }}</a>{% else %}{{ format::moment(event.origin_server_ts, "not known") }}{% endif %}</td>
+<td>{% let value = event.content %}{% include "rooms/json.html" %}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

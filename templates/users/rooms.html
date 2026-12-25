@@ -1,0 +1,13 @@
+<section>
+{% include "names_problem.html" %}{% if rooms.is_empty() %}<p>{% if shows_membership %}The user has no relation to any room.{% else %}The user is in no room.{% endif %}</p>
+{% else %}<p>{% for (membership, count) in self.counts() %}{% if !loop.first %}, {% endif %}{{ membership|visible }} ({{ count }}){% endfor %}</p>
+<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for room in rooms %}<tr>
+<td>{% if let Some(name) = room.name %}<bdi>{{ name|visible }}</bdi>{% endif %}</td>
+<td><a class="id" href="{{ link::room(room.id) }}">{{ room.id|visible }}</a></td>
+{% if shows_membership %}<td>{{ room.membership|visible }}</td>
+{% endif %}</tr>
+{% endfor %}</tbody>
+</table></div>
+{% endif %}</section>

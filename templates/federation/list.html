@@ -1,0 +1,17 @@
+<h1>Federation</h1>
+<p class="muted">These servers share a room with this one, or could not be reached at some time. After a failure, nothing is sent to a server for the time shown as pause.</p>
+{% let (action, hint) = ("/federation", "part of the name") %}{% include "search.html" %}
+{% let (headers, pager) = (list.headers, &list.pager) %}{% include "pager.html" %}
+{% if !list.shown.is_empty() %}<div class="table"><table>
+{% include "table_head.html" %}<tbody>
+{% for server in list.shown %}<tr>
+<td class="id"><a href="{{ link::server(server.server) }}">{{ server.server|visible }}</a></td>
+<td class="time">{% if self::is_failing(server) %}<span class="mark warning">{{ self::state(server) }}</span>{% else %}{{ self::state(server) }}{% endif %}</td>
+<td class="time">{{ format::moment(server.failure_ts, "") }}</td>
+<td class="time">{{ format::moment(server.retry_last_ts, "") }}</td>
+<td class="number">{% if let Some(pause) = self::pause(server) %}{{ pause }}{% endif %}</td>
+</tr>
+{% endfor %}</tbody>
+</table></div>
+{% include "pager.html" %}
+{% endif %}

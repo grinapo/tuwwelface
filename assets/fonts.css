@@ -1,0 +1,11 @@
+/* Font files used by the interface.
+ *
+ * Files from other hosts work only if the host is listed in ui.font_hosts of
+ * the configuration. Such a host sees the address of each user's browser. */
+@font-face {
+  font-family: "Marmelad";
+  src: url("fonts/Marmelad-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

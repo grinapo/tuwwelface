@@ -1,0 +1,1 @@
+{% if let Some(address) = link::person(person, server) %}<a class="id" href="{{ address }}">{{ person|visible }}</a>{% else %}<span class="id">{{ person|visible }}</span>{% endif %}

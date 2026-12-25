@@ -1,0 +1,26 @@
+# Mercurial metadata
+/.hg/
+/.hgignore
+/.hgtags
+
+# Build output
+/target/
+# Local clone of tuwunel, kept for reference
+/development/tuwunel/
+
+/debian/target/
+/debian/tuwwelface/
+/debian/.debhelper/
+/debian/files
+/debian/*.substvars
+/debian/debhelper-build-stamp
+/debian/*.debhelper
+
+# Editor backups
+*~
+
+# Release artifacts
+/dist/
+
+# Python caches
+__pycache__/

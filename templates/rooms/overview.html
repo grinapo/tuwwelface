@@ -1,0 +1,23 @@
+<section>
+{% let details = room.details %}{% let entry = details.entry %}<dl>
+<dt>Room ID</dt><dd class="id">{{ entry.room_id|visible }}</dd>
+<dt>Name</dt><dd>{% if let Some(name) = entry.name %}<bdi>{{ name|visible }}</bdi>{% else %}none{% endif %}</dd>
+<dt>Main alias</dt><dd>{% if let Some(alias) = entry.canonical_alias %}<bdi class="id">{{ alias|visible }}</bdi>{% else %}none{% endif %}</dd>
+<dt>Topic</dt><dd>{% if let Some(topic) = details.topic %}<bdi>{{ topic|visible }}</bdi>{% else %}none{% endif %}</dd>
+<dt>Picture</dt><dd>{% if let Some(address) = details.avatar %}{% if let Some(target) = link::mxc(address) %}<a class="id" href="{{ target }}">{{ address|visible }}</a>{% else %}<span class="id">{{ address|visible }}</span>{% endif %}{% else %}none{% endif %}</dd>
+<dt>Kind</dt><dd>{% if let Some(kind) = entry.room_type %}{% if kind == "m.space" %}space{% else %}<span class="id">{{ kind|visible }}</span>{% endif %}{% else %}ordinary room{% endif %}</dd>
+<dt>Creator</dt><dd>{% if let Some(person) = details.creator %}{% include "person.html" %}{% else %}not known{% endif %}</dd>
+<dt>Version</dt><dd>{% if let Some(version) = entry.version %}{{ version|visible }}{% else %}not known{% endif %}</dd>
+<dt>Members</dt><dd>{{ entry.joined_members }}, of which {{ entry.joined_local_members }} from this server{% if let Some(devices) = details.joined_local_devices %} with {{ devices }} devices{% endif %}</dd>
+<dt>State events</dt><dd>{{ entry.state_events }}</dd>
+<dt>Encryption</dt><dd>{% if let Some(algorithm) = entry.encryption %}<span class="id">{{ algorithm|visible }}</span>{% else %}none{% endif %}</dd>
+<dt>Who can join</dt><dd>{% if let Some(rule) = details.join_rules %}{{ rule|visible }}{% else %}not known{% endif %}</dd>
+<dt>Guests</dt><dd>{% if let Some(rule) = details.guest_access %}{{ rule|visible }}{% else %}not set{% endif %}</dd>
+<dt>Earlier messages visible to</dt><dd>{% if let Some(rule) = details.history_visibility %}{{ rule|visible }}{% else %}not set{% endif %}</dd>
+<dt>In the room directory</dt><dd>{{ format::yes_no(entry.public) }}</dd>
+<dt>Open to other servers</dt><dd>{{ format::yes_no(entry.federatable) }}</dd>
+<dt>Forgotten by all local users</dt><dd>{{ format::yes_no(details.forgotten) }}</dd>
+<dt>Replaced</dt><dd>{{ format::yes_no(details.tombstoned) }}{% if let Some(other) = details.replacement_room %}, by <a class="id" href="{{ link::room(other) }}">{{ other|visible }}</a>{% endif %}</dd>
+<dt>Blocked</dt><dd>{% match room.block %}{% when Ok(block) %}{% if block.block %}yes{% if let Some(person) = block.user_id %}, by {% include "person.html" %}{% endif %}{% else %}no{% endif %}{% when Err(error) %}<span class="failure">not known: {{ error|visible }}</span>{% endmatch %}</dd>
+</dl>
+</section>

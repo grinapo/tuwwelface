@@ -1,0 +1,41 @@
+# Example unit. Copy to /etc/systemd/system/ and create the user first:
+#   adduser --system --group --no-create-home --home /nonexistent tuwwelface
+[Unit]
+Description=Web administration interface for tuwunel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/tuwwelface --config /etc/tuwwelface/tuwwelface.toml
+User=tuwwelface
+Group=tuwwelface
+Environment=NO_COLOR=1
+Restart=on-failure
+RestartSec=5
+
+# The service only reads its configuration and assets, and uses the network.
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+[Install]
+WantedBy=multi-user.target

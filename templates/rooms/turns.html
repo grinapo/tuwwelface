@@ -1,0 +1,6 @@
+<nav class="pager" aria-label="Parts">
+{% if let Some(address) = turns.newest %}<a href="{{ address }}">Newest</a>
+{% endif %}{% if let Some(address) = turns.newer %}<a href="{{ address }}" rel="prev">Newer</a>
+{% endif %}{% if let Some(address) = turns.older %}<a href="{{ address }}" rel="next">Older</a>
+{% endif %}{% if let Some(address) = turns.oldest %}<a href="{{ address }}">Oldest</a>
+{% endif %}</nav>

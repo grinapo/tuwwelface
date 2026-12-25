@@ -1,0 +1,7 @@
+<section class="problem" role="alert">
+<h1>{{ summary }}</h1>
+<p>{{ detail|visible }}</p>
+<p>{{ advice }}</p>
+{% if let Some((address, label)) = link %}<p><a href="{{ address }}">{{ label }}</a></p>
+{% endif %}<p class="muted">{{ time }}</p>
+</section>

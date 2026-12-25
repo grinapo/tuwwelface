@@ -1,0 +1,13 @@
+<section>
+{% if let Some(reason) = refused %}<p>{{ reason }}</p>
+{% else if branches.is_empty() %}<p>There are no rooms below this one{% if first.is_some() %} in this part{% endif %}.</p>
+{% endif %}{% for branch in branches %}<h2>{% let room = branch.space %}{% include "named_room.html" %} ({{ branch.children.len() }})</h2>
+<ul class="ids">
+{% for room in branch.children %}<li>{% include "named_room.html" %}</li>
+{% endfor %}</ul>
+{% endfor %}{% if first.is_some() || next.is_some() %}<nav class="pager" aria-label="Parts">
+{% if let Some(address) = first %}<a href="{{ address }}">First</a>
+{% endif %}{% if let Some(address) = next %}<a href="{{ address }}" rel="next">Next</a>
+{% endif %}</nav>
+{% endif %}{% if refused.is_none() %}<p class="muted">Rooms without a name have none, are in another part of the list, or are not known to this server. Other servers are not asked.</p>
+{% endif %}</section>
