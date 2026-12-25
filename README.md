@@ -180,9 +180,10 @@ runs the tests, commits, builds the artifacts into `dist/` and sets the tag
 only builds the artifacts of the committed source. The script needs Python 3.11
 or later, `debhelper` and `dpkg-dev`.
 
-On GitHub, pushing a tag `v*` builds the same artifacts. A GitHub release is made
-only for a plain version such as `v1.2.3`; for `v1.2.3-rc1` the artifacts are
-attached to the workflow run.
+On GitHub, every push and pull request is tested and built, and the same artifacts
+are attached to the workflow run. They are named after the version in
+`Cargo.toml`, also if the source has changed since that release. A GitHub release
+is made only for a tag of a plain version such as `v1.2.3`.
 
 ## Licence
 

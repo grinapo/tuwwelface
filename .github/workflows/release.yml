@@ -1,5 +1,5 @@
-# Builds the release artifacts of a version tag. A GitHub release is made only
-# for a plain version (vX.Y.Z); a tag such as vX.Y.Z-rc1 only keeps the
+# Runs ci.yml on a version tag, which tests and builds. A GitHub release is made
+# only for a plain version (vX.Y.Z); a tag such as vX.Y.Z-rc1 only keeps the
 # artifacts with the workflow run.
 name: Release
 
@@ -12,33 +12,11 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  ci:
     uses: ./.github/workflows/ci.yml
 
-  build:
-    needs: test
-    runs-on: ubuntu-latest
-    container: rust:1.100.1-trixie
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install tools
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends python3 git debhelper dpkg-dev
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - name: Check that the tag matches the source
-        if: github.ref_type == 'tag'
-        run: scripts/release.py check --tag "$GITHUB_REF_NAME"
-      - name: Build
-        run: scripts/release.py build
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release
-          path: dist/
-          if-no-files-found: error
-
   publish:
-    needs: build
+    needs: ci
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
@@ -46,7 +24,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release
+          name: tuwwelface-${{ github.sha }}
           path: dist
       - name: Make the GitHub release of a plain version
         env:

@@ -4,6 +4,8 @@
 
 - The default of `ui.source_url` is the address of the source, no longer a
   placeholder.
+- The GitHub workflow of every push and pull request builds the release
+  artifacts too. GitHub keeps them for 14 days.
 
 ## 0.1.0-rc1 (2026-12-25)
 
