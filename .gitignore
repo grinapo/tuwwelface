@@ -5,8 +5,7 @@
 
 # Build output
 /target/
-# Local clone of tuwunel, kept for reference
-/development/tuwunel/
+/development/
 
 /debian/target/
 /debian/tuwwelface/

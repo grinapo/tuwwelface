@@ -1,6 +1,6 @@
 [package]
 name = "tuwwelface"
-version = "0.1.0-rc1"
+version = "0.9.0"
 edition = "2024"
 rust-version = "1.100.1"
 description = "Web interface for administrators of a tuwunel Matrix homeserver"

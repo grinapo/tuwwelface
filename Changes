@@ -1,6 +1,7 @@
-unreleased
+0.9.0	2026-12-26
   - New default of ui.source_url
   - GitHub builds the artifacts of every push and pull request
+  - README.md updated for release
 
 0.1.0-rc1  2026-12-25
   - Licence is AGPL-3.0-or-later

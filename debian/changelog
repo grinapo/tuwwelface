@@ -1,3 +1,11 @@
+tuwwelface (0.9.0) unstable; urgency=medium
+
+  * New default of ui.source_url
+  * GitHub builds the artifacts of every push and pull request
+  * README.md updated for release
+
+ -- Peter Gervai <tuwwelface@grin.hu>  Sat, 26 Dec 2026 12:00:00 +0000
+
 tuwwelface (0.1.0~rc1) unstable; urgency=medium
 
   * Licence is AGPL-3.0-or-later
